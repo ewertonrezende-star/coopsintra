@@ -898,22 +898,24 @@ function enviarEmail() {
     }
   });
   const por = document.getElementById("preenchidoPor").value || "(não indicado)";
-  const obs = document.getElementById("obsGeral").value || "(sem observações)";
+  const campoObs = document.getElementById("obsGeral");
+  const obs = campoObs ? campoObs.value.trim() : "";
+  const observacoes = obs || "(sem observações)";
   const assunto = "Mapa Ribeiros – " + LOJAS[currentLoja] + " – " + document.getElementById("dataMapa").value;
   const corpo =
-    "Bom dia,%0A%0A" +
-    "Segue o mapa de validação de stock Ribeiros preenchido.%0A%0A" +
-    "Loja: " + LOJAS[currentLoja] + "%0A" +
-    "Data do mapa: " + document.getElementById("dataMapa").value + "%0A" +
-    "Preenchido por: " + encodeURIComponent(por) + "%0A" +
-    "Artigos com encomenda: " + linhasComEnc + "%0A" +
-    "Soma Encomenda Final: " + totalFinal + "%0A" +
-    "Observações: " + encodeURIComponent(obs) + "%0A%0A" +
-    "Por favor anexe o ficheiro CSV que acabou de ser descarregado:%0A" +
-    nomeFicheiro + "%0A%0A" +
+    "Bom dia,\\n\\n" +
+    "Segue o mapa de validação de stock Ribeiros preenchido.\\n\\n" +
+    "Loja: " + LOJAS[currentLoja] + "\\n" +
+    "Data do mapa: " + document.getElementById("dataMapa").value + "\\n" +
+    "Preenchido por: " + por + "\\n" +
+    "Artigos com encomenda: " + linhasComEnc + "\\n" +
+    "Soma Encomenda Final: " + totalFinal + "\\n" +
+    "Observações: " + observacoes + "\\n\\n" +
+    "Por favor anexe o ficheiro CSV que acabou de ser descarregado:\\n" +
+    nomeFicheiro + "\\n\\n" +
     "Obrigado.";
 
-  const mailto = "mailto:nuno.justino@coopsintra.pt?subject=" + encodeURIComponent(assunto) + "&body=" + corpo;
+  const mailto = "mailto:nuno.justino@coopsintra.pt?subject=" + encodeURIComponent(assunto) + "&body=" + encodeURIComponent(corpo);
   // pequeno atraso para o download iniciar antes do cliente de email
   setTimeout(function() {
     window.location.href = mailto;
