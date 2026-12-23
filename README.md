@@ -1,93 +1,71 @@
-# Mapa Stock – Cooperativa Agrícola de Sintra
+# Mapa Stock — COOPSINTRA
 
-Aplicação web (PWA) para gestão de mapas de stock e encomendas das lojas da **Cooperativa Agrícola de Sintra**.
+Aplicação web/PWA para preparação e preenchimento de mapas de stock e encomendas das lojas da Cooperativa Agrícola de Sintra.
 
-## Acesso
+- **Aplicação:** https://ewertonrezende-star.github.io/coopsintra/
+- **Repositório:** https://github.com/ewertonrezende-star/coopsintra
+- **Branch:** `main`
+- **Módulo no Portal Coop:** Mapa Cereais e Rações / Mapa Stock, conforme a configuração do portal.
 
-🌐 **[Abrir aplicação](https://ewertonrezende-star.github.io/coopsintra/)**
+## Objetivo
 
-## O que faz
-
-A aplicação permite à **Central / Compras** publicar dados de stock e vendas e às **lojas** preencher o mapa de encomendas por fornecedor, de forma online e sincronizada.
-
-### Central / Compras
-- Criar um novo mapa (gera um código/link)
-- Carregar ficheiros de vendas por loja (Artigo, Stock, Vendas)
-- Publicar os dados online (Supabase)
-- Partilhar o link com as lojas
-
-### Loja
-- Entrar com o código do mapa
-- Escolher a loja e o fornecedor
-- Ver stock do sistema, vendas e calcular previsão de encomenda
-- Indicar stock real e alterações
-- Guardar online, exportar Excel, imprimir ou enviar por email
-
-## Lojas
-
-| Código | Loja              |
-|--------|-------------------|
-| AL     | Albarraque        |
-| AM     | Arneiro Marinheiro|
-| CO     | Colares           |
-| MM     | Mem Martins       |
-| LC     | Sintra            |
-| SA     | Sabugo            |
-
-## Fornecedores (exemplos)
-
-- Ribeiros – Ind. e Com. de Cereais  
-- Avenal Petfood  
-- Rações Galrão  
-- (outros configurados na aplicação)
-
-## Fluxo típico
-
-1. **Central** cria o mapa e carrega os ficheiros de vendas de cada loja  
-2. Copia o **link** e envia às lojas  
-3. Cada **loja** abre o link, escolhe a loja e o fornecedor  
-4. Preenche stock real e encomenda  
-5. Guarda online (os dados ficam disponíveis para a central)
+A Central/Compras publica os dados de referência e as lojas registam o stock real e as necessidades de encomenda. Os dados são sincronizados online para permitir o acompanhamento centralizado.
 
 ## Funcionalidades
 
-- Mapa de stock por fornecedor  
-- Cálculo de previsão de encomenda  
-- Observações gerais e por artigo  
-- Exportação para Excel / CSV  
-- Impressão  
-- Envio por email  
-- **PWA** — pode ser instalada no telemóvel ou tablet  
-- Funciona online com sincronização via Supabase  
+### Central / Compras
 
-## Tecnologias
+- Criar e publicar um mapa com código/link próprio.
+- Carregar ficheiros de stock geral e dados de vendas por loja.
+- Disponibilizar o mapa às lojas.
+- Consultar os preenchimentos guardados.
 
-| Tecnologia   | Uso                          |
-|--------------|------------------------------|
-| HTML / CSS / JS | Interface                 |
-| SheetJS      | Leitura de ficheiros Excel   |
-| Supabase     | Armazenamento online         |
-| Service Worker + Manifest | PWA (instalável) |
+### Lojas
+
+- Aceder com o código do mapa e a credencial da loja.
+- Consultar artigos, fornecedores, stock e vendas.
+- Registar stock real, alterações e observações.
+- Consultar a previsão/necessidade de encomenda.
+- Guardar os dados online.
+- Exportar para Excel/CSV, imprimir e enviar por email, conforme as opções existentes.
+
+## Lojas
+
+| Código | Loja |
+| --- | --- |
+| AL | Albarraque |
+| AM | Arneiro Marinheiro |
+| CO | Colares |
+| MM | Mem Martins |
+| LC | Sintra |
+| SA | Sabugo |
+
+## Tecnologia e armazenamento
+
+- HTML, CSS e JavaScript numa aplicação estática.
+- Supabase para persistência e sincronização dos mapas.
+- SheetJS para leitura e exportação de folhas de cálculo.
+- Manifest e service worker para instalação PWA e cache básico.
 
 ## Estrutura do repositório
 
+- `index.html` — aplicação principal.
+- `manifest.webmanifest` — configuração PWA.
+- `sw.js` — cache e suporte PWA.
+- `logo-coopsintra.png` e `icons/` — identidade visual e ícones.
+- `Mapa_Ribeiros teste.html` — ficheiro de teste; validar a sua finalidade antes de o utilizar em produção.
+
+## Desenvolvimento local
+
+```bash
+python3 -m http.server 8080
 ```
-coopsintra/
-├── index.html              # Aplicação principal
-├── logo-coopsintra.png     # Logótipo
-├── manifest.webmanifest    # Configuração PWA
-├── sw.js                   # Service Worker
-├── icons/                  # Ícones da app (192 / 512)
-└── README.md
-```
 
-## Como usar (resumo)
+Abrir `http://localhost:8080`.
 
-1. Abra a aplicação no browser  
-2. **Central:** deixe o código vazio para criar um mapa novo → carregue os ficheiros → copie o link  
-3. **Loja:** cole o código (ou abra o link) → escolha a loja → selecione o fornecedor → preencha e guarde  
+## Segurança e manutenção
 
-## Contacto
-
-**Cooperativa Agrícola de Sintra**  
-[coopsintra.pt](https://coopsintra.pt)
+- Não publicar ficheiros de stock, credenciais, passwords ou dados comerciais internos.
+- A chave pública utilizada no browser não deve ser confundida com uma chave privada; as permissões devem estar protegidas por RLS.
+- Preservar os dados guardados e os identificadores dos mapas.
+- Testar importação, gravação, exportação e acesso das lojas antes de publicar.
