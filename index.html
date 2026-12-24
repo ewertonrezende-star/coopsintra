@@ -415,6 +415,7 @@ input.stock-real:focus, input.alt-enc:focus {
       <div class="row">
         <div class="field"><label>Data do Mapa</label><input type="date" id="dataMapa"></div>
         <div class="field"><label>Próximo Mapa</label><input type="date" id="proximoMapa"></div>
+        <div class="field"><label>Data prevista de entrega</label><input type="date" id="dataPrevistaEntrega"></div>
         <div class="field"><label>Fornecedor</label>
           <select id="selectFornLoja" onchange="mudarFornecedorLoja()"></select>
         </div>
@@ -1135,6 +1136,7 @@ async function entrarLoja() {
     document.getElementById("lojaNomeTitulo").textContent = LOJAS[currentLoja];
     document.getElementById("dataMapa").value = todayISO();
     document.getElementById("proximoMapa").value = addDays(todayISO(), currentForn === "ribeiros" ? 7 : 14);
+    document.getElementById("dataPrevistaEntrega").value = "";
     document.getElementById("dataPreenchimento").value = todayISO();
     document.getElementById("obsGeral").value = "";
     document.getElementById("preenchidoPor").value = "";
@@ -1237,7 +1239,9 @@ async function onAdminFile(e, lojaCode) {
     cloudData.lojas[lojaCode].stockData = parsed;
     cloudData.lojas[lojaCode].descVendas = descricoes;
     cloudData.lojas[lojaCode].updatedAt = nowStr();
-    cloudData.lojas[lojaCode].dataMapa = todayISO();
+    const dataAtualizacaoFicheiro = new Date(file.lastModified || Date.now());
+    dataAtualizacaoFicheiro.setMinutes(dataAtualizacaoFicheiro.getMinutes() - dataAtualizacaoFicheiro.getTimezoneOffset());
+    cloudData.lojas[lojaCode].dataMapa = dataAtualizacaoFicheiro.toISOString().slice(0, 10);
     cloudData.lojas[lojaCode].fileName = file.name;
     await cloudPut(blobId, cloudData);
     msg.textContent = Object.keys(parsed).length + " linhas publicadas";
@@ -1734,6 +1738,8 @@ function collectResposta() {
     dataPreenchimento: document.getElementById("dataPreenchimento").value,
     obs: document.getElementById("obsGeral").value,
     dataMapa: document.getElementById("dataMapa").value,
+    proximoMapa: document.getElementById("proximoMapa").value,
+    dataPrevistaEntrega: document.getElementById("dataPrevistaEntrega").value,
     fornecedor: currentForn,
     rows
   };
@@ -1743,7 +1749,8 @@ function applyResposta(resp) {
   if (resp.preenchidoPor) document.getElementById("preenchidoPor").value = resp.preenchidoPor;
   if (resp.dataPreenchimento) document.getElementById("dataPreenchimento").value = resp.dataPreenchimento;
   if (resp.obs) document.getElementById("obsGeral").value = resp.obs;
-  if (resp.dataMapa) document.getElementById("dataMapa").value = resp.dataMapa;
+  if (resp.proximoMapa) document.getElementById("proximoMapa").value = resp.proximoMapa;
+  if (resp.dataPrevistaEntrega) document.getElementById("dataPrevistaEntrega").value = resp.dataPrevistaEntrega;
   if (!resp.rows) return;
   const map = {};
   resp.rows.forEach(r => { map[r.c] = r; });
